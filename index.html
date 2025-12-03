@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TodoApp</title>
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <script src="script.js"></script>
+</head>
+<body>
+<h1>TODO LIST</h1>
+<div class="header-section">
+    <div class="input-icon">
+        <input  type="text"
+                id="todo-input"
+                placeholder="Search Note..."
+                required>
+        <img src="img/searchIcon.svg" class="input-icon__img" alt="">
+    </div>
+    <div class="filter-dropdown">
+        <button class="filter-toggle" id="filter-toggle" aria-expanded="false">
+            <span class="filter-toggle-text">
+                All
+            </span>
+            <svg  class="arrow" viewBox="0 0 8 4" width="12" height="8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3.86926 3.5L0.500032 0.5" stroke="#F7F7F7" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7.23846 0.5L3.86923 3.5" stroke="#F7F7F7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+        <div class="filter-options hidden">
+            <button data-filter="all">All</button>
+            <button data-filter="completed">Completed</button>
+            <button data-filter="uncompleted">Uncompleted</button>
+        </div>
+    </div>
+</div>
+<div class="content">
+<ul id="todo-list"></ul>
+</div>
+<div id="no-match" class="hidden">
+    <img src="img/empty_lightIcon.jpg" alt="No empty">
+    <p>Empty</p>
+</div>
+<button type="button" id="add_btn" class="add_button">+</button>
+<div id="add-modal" class="modal hidden">
+    <div class="modal-content">
+        <h3>New Note</h3>
+        <input id="modal-input" type="text" placeholder="New Note...">
+        <div class="modal-buttons">
+            <button id="modal-save">Добавить</button>
+            <button id="modal-cancel">Отмена</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>
